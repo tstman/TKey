@@ -1,14 +1,14 @@
 [package]
-name = "kb900l-ctl"
+name = "TKey"
 version = "1.0.0"
 edition = "2021"
 rust-version = "1.85"
-description = "TahaKey — Offline pure-hardware control suite for Havit Gamenote KB900L"
+description = "TKey — Open-source Havit Gamenote KB900L (KB9000L) Hall Effect keyboard driver, 8000 Hz Rapid Trigger & Rappy Snappy pure-hardware software for Windows"
 license = "MIT"
 publish = false
 
 [[bin]]
-name = "TahaKey"
+name = "TKey"
 path = "src/main.rs"
 
 [dependencies]

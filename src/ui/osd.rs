@@ -22,7 +22,7 @@ impl OsdOverlay {
         {
             let (tx, rx) = mpsc::channel::<OsdMessage>();
             std::thread::Builder::new()
-                .name("tahakey-osd".into())
+                .name("tkey-osd".into())
                 .spawn(move || osd_worker(rx))
                 .ok();
             Self { tx: Some(tx) }
@@ -212,8 +212,8 @@ fn osd_worker(rx: mpsc::Receiver<OsdMessage>) {
         unsafe { DefWindowProcW(hwnd, msg, wp, lp) }
     }
 
-    let cls: Vec<u16> = "TahaKeyOsdClass\0".encode_utf16().collect();
-    let title_w: Vec<u16> = "TahaKeyOSD\0".encode_utf16().collect();
+    let cls: Vec<u16> = "TKeyOsdClass\0".encode_utf16().collect();
+    let title_w: Vec<u16> = "TKeyOSD\0".encode_utf16().collect();
     let font_face: Vec<u16> = "Segoe UI\0".encode_utf16().collect();
 
     unsafe {

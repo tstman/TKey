@@ -60,7 +60,11 @@ impl Paths {
             }
         }
 
-        let portable_dir = exe_dir.join("TahaKey_Data");
+        let legacy_portable = exe_dir.join("TahaKey_Data");
+        let portable_dir = exe_dir.join("TKey_Data");
+        if env_home.is_none() && !portable_dir.exists() && legacy_portable.is_dir() {
+            let _ = fs::rename(&legacy_portable, &portable_dir);
+        }
         let (base, portable) = if let Some(h) = env_home {
             (h, false)
         } else {
@@ -69,10 +73,15 @@ impl Paths {
                 (portable_dir, true)
             } else {
                 let fallback = asset_root.clone().unwrap_or_else(|| {
-                    std::env::var_os("APPDATA")
+                    let appdata = std::env::var_os("APPDATA")
                         .map(PathBuf::from)
-                        .unwrap_or_else(|| cwd.clone())
-                        .join("TahaKey")
+                        .unwrap_or_else(|| cwd.clone());
+                    let new_dir = appdata.join("TKey");
+                    let old_dir = appdata.join("TahaKey");
+                    if !new_dir.exists() && old_dir.is_dir() {
+                        let _ = fs::rename(&old_dir, &new_dir);
+                    }
+                    new_dir
                 });
                 (fallback, false)
             }

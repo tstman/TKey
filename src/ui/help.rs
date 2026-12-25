@@ -197,8 +197,8 @@ pub const HELP_RHYTHM_TRAINER: HelpTopic = HelpTopic {
 
 pub const HELP_PORTABLE_ZIP: HelpTopic = HelpTopic {
     id: "portable_zip",
-    title: "Taşınabilir Mod (TahaKey_Data/) & Tam ZIP Yedeği",
-    what_it_does: "Tüm profillerini, özel temalarını ve donanım yedeklerini .exe yanındaki TahaKey_Data klasöründe saklar ve tek ZIP dosyasına paketler.",
+    title: "Taşınabilir Mod (TKey_Data/) & Tam ZIP Yedeği",
+    what_it_does: "Tüm profillerini, özel temalarını ve donanım yedeklerini .exe yanındaki TKey_Data klasöründe saklar ve tek ZIP dosyasına paketler.",
     which_game: "Format sonrası, başka bilgisayara geçerken veya arkadaşının kurulumunu kendi USB diskinle taşırken kullanılır.",
     caution: "Fabrika Ayarlarına Sıfırla butonu kullanıcı ayarlarını sıfırlar ancak güvenlik için ilk donanım yedeğini korur.",
     on_desc: "Taşınabilir klasörü doğrudan USB belleğe kopyalayabilir veya tek tıkla .zip arşivine alıp geri yükleyebilirsin.",
@@ -220,7 +220,7 @@ pub const HELP_USB_SUSPEND: HelpTopic = HelpTopic {
     title: "USB Selective Suspend (Güç Tasarrufu) Koruması",
     what_it_does: "Windows'un USB kök portunu mikro-uykuya sokarak 8000 Hz paket düşüşü yaratmasını standart güç API'siyle engeller.",
     which_game: "CS2 (8000 Hz) ve uzun Knight Online seanslarında anlık takılma (stutter / drop) yaşamamak için kullanılır.",
-    caution: "Yalnızca oyun sırasında veya aktifken uygulanır; oyun ya da TahaKey kapandığında güç durumu normale döner.",
+    caution: "Yalnızca oyun sırasında veya aktifken uygulanır; oyun ya da TKey kapandığında güç durumu normale döner.",
     on_desc: "AÇIK: USB portu aktif oyun boyunca uyanık tutulur, 8000 Hz rapor akışında güç kaynaklı paket düşüşü önlenir.",
     off_desc: "KAPALI: Windows varsayılan USB güç tasarrufu yönetimi devrededir.",
 };
@@ -238,7 +238,7 @@ pub const HELP_AUTO_ZERO_DRIFT: HelpTopic = HelpTopic {
 pub const HELP_GAME_BOOST: HelpTopic = HelpTopic {
     id: "game_boost",
     title: "Oyun İçi Hookless İşlemci & Zamanlayıcı Optimizasyonu",
-    what_it_does: "Oyuna hiç dokunmadan Windows sistem zamanlayıcısını 0.5 ms'ye çeker ve TahaKey'in arka plan efektlerini duraklatıp CPU'yu oyuna bırakır.",
+    what_it_does: "Oyuna hiç dokunmadan Windows sistem zamanlayıcısını 0.5 ms'ye çeker ve TKey'in arka plan efektlerini duraklatıp CPU'yu oyuna bırakır.",
     which_game: "CS2 ve Knight Online açıldığında FPS düşüşünü ve zamanlayıcı gecikmesini azaltmak için otomatik devreye girer.",
     caution: "DLL enjeksiyonu, uzak sürece yazma veya tuş/makro enjeksiyonu kullanmaz. Ön plan penceresinin yalnızca .exe adını okumak için OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION) kullanır; oyun kapandığı an zamanlayıcı ve efektler normale döner.",
     on_desc: "AÇIK: Oyun öndeyken sistem zamanlayıcısı 0.5 ms hassasiyete alınır ve Ambilight/WASAPI gibi görsel yükler duraklatılır.",

@@ -3,6 +3,21 @@
 version = 4
 
 [[package]]
+name = "TKey"
+version = "1.0.0"
+dependencies = [
+ "eframe",
+ "egui",
+ "hidapi",
+ "serde",
+ "serde_json",
+ "tracing",
+ "tracing-subscriber",
+ "tray-icon",
+ "windows",
+]
+
+[[package]]
 name = "ab_glyph"
 version = "0.2.33"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1337,21 +1352,6 @@ dependencies = [
  "cfg-if",
  "futures-util",
  "wasm-bindgen",
-]
-
-[[package]]
-name = "kb900l-ctl"
-version = "1.0.0"
-dependencies = [
- "eframe",
- "egui",
- "hidapi",
- "serde",
- "serde_json",
- "tracing",
- "tracing-subscriber",
- "tray-icon",
- "windows",
 ]
 
 [[package]]

@@ -6,7 +6,9 @@ use std::path::PathBuf;
 #[cfg(windows)]
 const RUN_SUBKEY: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Run";
 #[cfg(windows)]
-const VALUE_NAME: &str = "TahaKey";
+const VALUE_NAME: &str = "TKey";
+#[cfg(windows)]
+const LEGACY_VALUE_NAME: &str = "TahaKey";
 
 #[cfg(windows)]
 mod win_reg {
@@ -97,6 +99,8 @@ pub fn set_autostart(enabled: bool) -> Result<(), String> {
         if rc != ERROR_SUCCESS {
             return Err(format!("Kayıt defteri açılamadı (Win32 hata: {rc})"));
         }
+        // Clean up any legacy TahaKey startup entry on update or removal
+        let _ = RegDeleteValueW(hkey, to_wide(LEGACY_VALUE_NAME).as_ptr());
         let res = if enabled {
             let exe = std::env::current_exe()
                 .map_err(|e| format!("Uygulama yolu bulunamadı: {e}"))?;
@@ -134,7 +138,7 @@ pub fn create_desktop_shortcut() -> Result<PathBuf, String> {
     let user_profile = std::env::var_os("USERPROFILE")
         .ok_or_else(|| "USERPROFILE ortam değişkeni bulunamadı.".to_string())?;
     let desktop = PathBuf::from(user_profile).join("Desktop");
-    let link_path = desktop.join("TahaKey.lnk");
+    let link_path = desktop.join("TKey.lnk");
 
     let esc = |p: &std::path::Path| p.to_string_lossy().replace('\'', "''");
     let script = format!(
@@ -142,7 +146,7 @@ pub fn create_desktop_shortcut() -> Result<PathBuf, String> {
          $s = $ws.CreateShortcut('{}'); \
          $s.TargetPath = '{}'; \
          $s.WorkingDirectory = '{}'; \
-         $s.Description = 'TahaKey — Havit Gamenote KB900L Saf Donanım Kontrol Merkezi'; \
+         $s.Description = 'TKey — Havit Gamenote KB900L Saf Donanım Kontrol Merkezi'; \
          $s.Save()",
         esc(&link_path),
         esc(&exe),

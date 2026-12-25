@@ -215,7 +215,7 @@ fn show_backups_and_zip_section(app: &mut App, ui: &mut egui::Ui) {
             // Portable ZIP & Factory Reset card
             theme::card_full(ui, |ui| {
                 ui.horizontal(|ui| {
-                    theme::eyebrow(ui, "TAŞINABİLİR MOD (TahaKey_Data/) & TAM ZIP YEDEĞİ");
+                    theme::eyebrow(ui, "TAŞINABİLİR MOD (TKey_Data/) & TAM ZIP YEDEĞİ");
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         help::help_badge(ui, &HELP_PORTABLE_ZIP);
                     });
@@ -376,7 +376,7 @@ fn show_osd_api_and_hid_section(app: &mut App, ui: &mut egui::Ui) {
                     }
                     if theme::ghost_button(ui, "OSD Test Et").clicked() {
                         app.osd.show(
-                            format!("TahaKey · {}", app.hw_loaded_profile_name),
+                            format!("TKey · {}", app.hw_loaded_profile_name),
                             "Önizleme: Tıklamalar arka plana geçer",
                             [0xFA, 0xCC, 0x15],
                             app.settings.osd_top_right,

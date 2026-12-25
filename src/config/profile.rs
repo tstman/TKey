@@ -963,7 +963,7 @@ impl ProfilesFile {
             self.schema_version = 7;
         }
         if self.schema_version < 8 {
-            // Remove legacy ViGEmBus analog racing profile so TahaKey stays 100% pure hardware.
+            // Remove legacy ViGEmBus analog racing profile so TKey stays 100% pure hardware.
             self.profiles
                 .retain(|p| !p.name.eq_ignore_ascii_case("Forza Horizon 5 (Analog)"));
             self.schema_version = 8;

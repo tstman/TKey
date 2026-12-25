@@ -1,4 +1,4 @@
-//! TahaKey Pro-Performance engine: 7 pure-hardware / hookless latency, sensor, and USB modules.
+//! TKey Pro-Performance engine: 7 pure-hardware / hookless latency, sensor, and USB modules.
 //!
 //! Anti-cheat guarantee: NEVER calls `OpenProcess`, `CreateRemoteThread`, `SetWindowsHookExW`,
 //! or `SendInput`. Uses only standard Windows power/timer APIs and passive HID telemetry.
@@ -62,7 +62,7 @@ pub fn apply_selective_scan_priority(
 }
 
 /// Features 2 & 4: Safe RAII guard for Windows USB Selective Suspend prevention (`SetThreadExecutionState`)
-/// and Hookless Game-Boost (`0.5 ms` timer resolution + `BelowNormal` thread priority for TahaKey).
+/// and Hookless Game-Boost (`0.5 ms` timer resolution + `BelowNormal` thread priority for TKey).
 #[derive(Default)]
 pub struct SystemPerfGuard {
     pub usb_awake_active: bool,

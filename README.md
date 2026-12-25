@@ -1,156 +1,166 @@
 <div align="center">
 
-<img src="docs/hero-banner.jpg" alt="TahaKey — Havit KB900L Hall Effect Control Suite" width="100%" />
+<img src="docs/hero-banner.jpg" alt="TKey — Havit Gamenote KB900L & KB9000L Hall Effect Driver & Pure-Hardware Control Suite" width="100%" />
 
-# TahaKey
+# TKey — Havit KB900L / KB9000L Driver & Control Suite
 
-**Havit Gamenote KB900L (%65 · 67 Tuş · Hall Effect) için Açık Kaynak, Saf Donanım, Ultra Hafif Kontrol Yazılımı**
+**Havit Gamenote KB900L (67-Tuş, %65 Kompakt, Hall-Effect, 8000 Hz) için açık kaynaklı, ultra hafif, tek `.exe` native sürücü ve kontrol yazılımı**
 
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0B0D11?style=for-the-badge&logo=windows&logoColor=FACC15)](https://github.com/tstman/TahaKey/releases/latest)
-[![Built With](https://img.shields.io/badge/Rust-egui%20%2F%20hidapi-0B0D11?style=for-the-badge&logo=rust&logoColor=38BDF8)](https://www.rust-lang.org/)
-[![Binary Size](https://img.shields.io/badge/Tek%20EXE-~7.3%20MB-0B0D11?style=for-the-badge&color=FACC15)](https://github.com/tstman/TahaKey/releases/latest)
-[![Anti-Cheat](https://img.shields.io/badge/Mod-%25100%20Saf%20Donan%C4%B1m-22C55E?style=for-the-badge)](#%EF%B8%8F-güvenlik-ve-anti-cheat-mimarisi)
-[![License](https://img.shields.io/badge/Lisans-MIT-A855F7?style=for-the-badge)](LICENSE)
+[![Rust](https://img.shields.io/badge/Rust-1.85+-0B0D11?style=for-the-badge&logo=rust&logoColor=FACC15)](https://www.rust-lang.org/)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0B0D11?style=for-the-badge&logo=windows&logoColor=FACC15)](https://github.com/tstman/TKey/releases/latest)
+[![USB HID](https://img.shields.io/badge/VID%3APID-0x3151%3A0x502D%20(RY5088)-0B0D11?style=for-the-badge&color=38BDF8)](https://github.com/tstman/TKey)
+[![Anti-Cheat](https://img.shields.io/badge/Anti--Cheat-Saf%20Donan%C4%B1m%20Modu-0B0D11?style=for-the-badge&color=22C55E)](#%EF%B8%8F-saf-donan%C4%B1m-mimarisi--anti-cheat-g%C3%BCvenli%C4%9Fi)
+[![Release](https://img.shields.io/github/v/release/tstman/TKey?style=for-the-badge&color=FACC15&label=Download%20TKey.exe)](https://github.com/tstman/TKey/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0B0D11?style=for-the-badge&color=A855F7)](LICENSE)
 
-[**🇹🇷 Türkçe Tanıtım & Rehber**](#-türkçe) • [**🇬🇧 English Overview**](#-english) • [**🛡️ Güvenlik Mimarisi**](#-güvenlik-ve-anti-cheat-mimarisi) • [**🛠️ Kurulum & Derleme**](#️-derleme-ve-kullanım)
+[⚡ Öne Çıkanlar](#-neden-tkey) • [🎬 Canlı GIF Önizlemeleri](#-canl%C4%B1-tu%C5%9F-telemetrisi--grafik-%C3%B6nizlemeleri) • [🎮 Oyun Profilleri](#-haz%C4%B1r-oyun-ve-%C3%BCretkenlik-profilleri) • [🛡️ Güvenlik & Mimarî](#%EF%B8%8F-saf-donan%C4%B1m-mimarisi--anti-cheat-g%C3%BCvenli%C4%9Fi) • [📥 İndir](#-h%C4%B1zl%C4%B1-kurulum) • [❓ SSS](#-s%C4%B1k%C3%A7a-sorulan-sorular-faq--seo) • [🇬🇧 English](#-english-overview)
 
 </div>
 
 ---
 
-## 🇹🇷 Türkçe
+**TKey**, resmi sürücüde sık yaşanan tarayıcı/WebView hantallığını ortadan kaldırmak için **sıfırdan Rust (`eframe/egui` + `windows-native hidapi`)** ile yazılmış; **Havit Gamenote KB900L** (toplulukta sıklıkla **KB9000L** veya **KB 900L** olarak da aranan `VID: 0x3151 / PID: 0x502D` Rongyuan RY5088 8K Hall-Effect) klavyeler için tek çalıştırılabilir (`TKey.exe`) açık kaynak **driver ve kontrol programıdır**.
 
-**TahaKey**, Havit Gamenote **KB900L** (`VID: 0x3151`, `PID: 0x502D` — Rongyuan RY5088 8K OEM) Hall-Effect manyetik klavye için sıfırdan **Rust** (`eframe/egui` + `hidapi windows-native` + Win32) ile geliştirilmiş, **tarayıcı/WebView/Electron bağımlılığı olmayan** tek dosyalık (`~7.3 MB`) masaüstü kontrol merkezidir.
+> **Arama / Model Notu (`KB900L` vs `KB9000L`):** Google'da sıklıkla yazım hatasıyla **"havit kb9000l driver"** veya **"kb9000l program"** olarak aranan Havit'in 67 tuşlu %65 manyetik (Hall Effect) klavyesinin gerçek donanım modeli **KB900L**'dir (`0x3151:0x502D`). **TKey**, başka hiçbir sürücü veya ek servis kurulumu gerektirmeden doğrudan bu donanımla konuşur.
 
-Fabrika sürücülerinin aksine ayarlarınızı doğrudan klavyenin kendi mikrodenetleyicisine (MCU) yazar; programı kapatsanız bile tüm milimetre, Rapid Trigger, remap ve RGB ayarlarınız donanım belleğinde çalışmaya devam eder.
+---
 
-### ✨ Neden TahaKey?
+## 🎬 Canlı Tuş Telemetrisi & Grafik Önizlemeleri
 
-| Özellik | Standart Web / OEM Sürücüler | **TahaKey** |
+### 1. Manyetik Switch Kesiti & Anlık Rapid Trigger Osiloskopu
+`0.10 mm – 3.50 mm` arasındaki tuş hareketini gerçek zamanlı dikey switch kesiti ve canlı seyahat osiloskopu üzerinden milimetrik olarak izleyin. Parmağınızı tuştan tamamen kaldırmadan havada tetikleme sıfırlamayı (`Rapid Trigger`) ve bırakış öncelikli asimetrik frenlemeyi (`Rapid Stop`) görsel olarak ayarlayın.
+
+<div align="center">
+  <img src="docs/switch-actuation.gif" alt="TKey Manyetik Hall-Effect Switch Kesiti ve Canlı Rapid Trigger Osiloskopu" width="96%" />
+</div>
+
+### 2. Canlı 67-Tuş Matrisi, Rappy Snappy (A/D) & Knight Online Kombo Görünümü
+Basılan her tuş klavye görseli üzerinde alttan yukarıya anlık milimetre dolumu (`#38BDF8 → #FACC15`) ile parlar. **Rappy Snappy (`A` vs `D`)** aktifken iki tuşa aynı anda basıldığında fiziksel olarak hangisine daha derine basıldığını gerçek zamanlı karşılaştırır.
+
+<div align="center">
+  <img src="docs/live-keyboard.gif" alt="TKey Canlı 67-Tuş Basım Matrisi, Rappy Snappy A/D ve Knight Online 3-5 Ok Kombo Önizlemesi" width="96%" />
+</div>
+
+### 3. 22 Donanım RGB Efekti & Per-Key Matris Önizleme
+Sıfır bellek tahsisli 30 FPS canlı kanvas önizleme motoru, **Fırça / Doldur** araçları ve `SET_LED` / `SET_PIC` donanım yazımı (beyaz sapma düzeltmesi `#FFFFFF → #FAFFFA` ve alt nibble katman koruması dahil). **Tachyon Modu** açıkken `8000 Hz` tarama kararlılığı için dinamik animasyonları otomatik statik renge indirger ve kapatıldığında eski efekti geri yükler.
+
+<div align="center">
+  <img src="docs/rgb-modes.gif" alt="TKey 22 Donanım RGB Efekti ve Per-Key Matris Canlı Önizleme" width="96%" />
+</div>
+
+---
+
+## ✨ Neden TKey?
+
+| Özellik | Standart Web / OEM Sürücüler | **TKey (Native Rust Suite)** |
 | :--- | :--- | :--- |
-| **Tek Çalıştırılabilir `.exe`** | Tarayıcı veya ağır arka plan servisi ister | Tek `~7.3 MB` native EXE, kurulum yok (Taşınabilir `TahaKey_Data/`) |
-| **59 Hayalet (Ghost) Slot Koruması** | 68 tuş varsayımıyla boş matris slotlarını ezebilir | KB900L'nin 67 aktif tuşunu (`FN = 71`) hedefler, **59 kalibrasyon slotunu korur** |
-| **Otomatik İlk-Yazım Yedeği** | Uyarı veya otomatik yedek yok | İlk mutasyon öncesi `backups/initial_backup_*.json` yedeği almadan yazmaz |
-| **Anti-Cheat (Saf Donanım)** | Süreç tarayan / hook atan sürücüler | Sıfır global klavye/fare hook (`SetWindowsHookExW` yok), sıfır `SendInput`, sıfır sanal kontrolcü |
-| **Türkçe Wootility v5++ Arayüz** | İngilizce/Çince karışık ve kaydırma çubuklu | Kaydırma çubuğusuz (Zero-Scroll), her ayarda **"Nasıl Çalışır?"** Türkçe rehber |
+| **Kurulum & Boyut** | Tarayıcı tabanlı veya ağır arka plan servisi | Tek portable native EXE (~7.6 MB), kurulum yok (`TKey_Data/`) |
+| **Anında Otomatik Kayıt** | Her değişiklikte "Uygula" bekletir | Ayar değiştiğinde akıllı debounce ile anında klavyeye yazar |
+| **Canlı Switch & Osiloskop** | Yok veya sınırlı | Dikey manyetik switch kesiti, canlı `mm` grafiği, Heatmap & 8K Jitter ölçer |
+| **Otomatik Oyun Profilleri** | Manuel seçim | `GetForegroundWindow` ile `.exe` tabanlı tek seferlik otomatik profil geçişi |
+| **Güvenli Matris Koruması** | Tüm tabloyu ezme riski | Yalnızca **67 fiziksel tuş** yazılır (`FN = 71`); **59 hayalet slot** donanımdan korunur |
+| **Anti-Cheat Uyumluluğu** | Makro/servis çakışmaları | Sıfır global hook (`SetWindowsHookExW = 0`), sıfır `SendInput`, sıfır sanal sürücü |
+| **Kapsamlı Türkçe Rehber** | Sadece İngilizce/Çince teknik terimler | Her özellikte sade Türkçe *"Ne İşe Yarar?"* canlı durum kutusu & `(?)` balonu |
 
 ---
 
-### 🚀 Öne Çıkan Özellikler
-
-#### 🎯 Performans, Hall-Effect & Rekabetçi Ayarlar
-- **Milimetrik Tetikleme (`0.10 – 3.50 mm`):** Her tuş için ayrı veya grup halinde tetikleme/bırakma mesafesi ve canlı manyetik switch kesit animasyonu.
-- **Rapid Trigger & Asimetrik "Rapid Stop":** `Press` ve `Release` hassasiyetini birbirinden bağımsız ayarlama (örn. `0.25 mm Press / 0.10 mm Release` ile anında durma) + **Continuous RT**.
-- **Rappy Snappy & Opsiyonel SOCD:** Karşıt tuşlarda (`A`/`D` veya `3`/`4`) derinlik önceliği (Valve/FACEIT uyumlu) veya isteğe bağlı Last-Key-Wins SOCD eşleştirme + **Win-Key Kilidi**.
-- **Tachyon Modu (`8000 Hz` Scan Önceliği):** `8000 Hz` polling altında MCU işlem gücünü tamamen tarama hızına ayırmak için RGB animasyonlarını geçici olarak statik tek renge alır, kapatınca önceki RGB efektini birebir geri yükler.
-- **Üst Ölü Bölge (Top Deadzone) & Tepki Eğrisi:** Parmağı tuş üzerinde dinlendirirken kazara basımları filtreleme (`Agresif`, `Dengeli`, `Anti-Fatfinger`).
-- **Dip Sekme Koruması (`Rebound Guard 0–8 ms`):** Ultra düşük RT'de bottom-out sıçramasından doğan sahte çift basımları önler.
-- **Sıcaklık Kayması Telafisi (Auto-Zero Drift) & USB/Zamanlayıcı Koruması:** Oyun sırasında Windows USB Selective Suspend uykusunu engeller ve 10 sn boşta anlarda küçük ısınma kaymalarını sessizce dengeler.
-
-#### 🏹 Hazır Oyun & Çalışma Profilleri (Otomatik `.exe` Geçişi)
+## 🎮 Hazır Oyun ve Üretkenlik Profilleri
 
 <div align="center">
-  <img src="docs/profiles-matrix.svg" alt="TahaKey CS2, Knight Online ve Productivity 67-Tuş Profilleri" width="100%" />
+  <img src="docs/profiles-matrix.svg" alt="TKey Counter-Strike 2, Knight Online ve Productivity 67-Tuş Profilleri" width="100%" />
 </div>
 
-Ön plan penceresine göre otomatik geçiş (veya tek tıkla manuel / kısayolla döngü + RGB onay flaşı):
-- **Masaüstü / Varsayılan (`1000 Hz`):** `1.50 mm`, Productivity `Fn` katmanı (`Fn + WASD` yön tuşları, `Q/E/M` ses, `Space` medya, `1..=` → `F1..F12`, `Backspace` → `Del`, `P` → `PrintScreen`).
-- **Geliştirme / Çalışma Modu (`1000 Hz`):** `Code.exe`, `WindowsTerminal.exe`, `chrome.exe`, `explorer.exe` için dengeli `1.40 mm` yazım ve Productivity `Fn` katmanı.
-- **CS2 (`cs2.exe` · `8000 Hz`):** **Tachyon Modu Açık**, `WASD` `0.20 mm` + `0.15 mm RT`, `Rappy Snappy (A/D)` açık, `SOCD` kapalı (FACEIT/Valve kurallarına uygun).
-- **Knight Online — Archer (`KnightOnLine.exe` · `1000 Hz`):**
-  - `3, 4, 7, 8` (3-5 Ok / Minor / HP Pot): `0.25 mm` + Continuous RT (`0.20 mm`)
-  - `1, 2, 9` (R Attack / Ana Skill / MP Pot): `0.50 mm` + RT (`0.35 mm`)
-  - `5, 6, Z, R` ve `WASD`: `0.40 mm` + RT
-  - `Enter, Esc, Tab, H, Caps, Win L` (Chat Koruması): `2.00 mm`, RT kapalı
-  - %65 düzen için **`Fn + 1..8 → F1..F8`** ve tek tıkla **`Del/PgUp/PgDn → F1..F3`** donanım katmanı, tuşlar üzerinde KO rol rozetleri (`R`, `SKL`, `3x`, `5x`, `LF`, `LUP`, `MNR`, `HP`, `MP`) ve TR saatine (`UTC+3`) göre pasif **BDW / JR / FT** hatırlatıcısı!
-- **Knight Online — CC Priest (`1000 Hz`):** `1–8` & `Fn+1..8` Heal/Cure/Buff tuşlarına kalibre `0.30 mm` RT profili.
-
-#### 💡 Donanım RGB Stüdyosu
-- Klavye MCU'sunda titreşimsiz çalışan **22 gerçek donanım efekti** (`Sabit Renk`, `Nefes Alma`, `4 Yönlü Dalga`, `Kaleydoskop`, `Yılan`, `Lazer Işını`, `Dijital Yağmur`, `Meteor`, `Tren Dizisi`, `Havai Fişek`, `Dalgalanma`, `Basınca Yak`, vb.).
-- **30 FPS Canlı Önizleme (Live Preview):** Her efekt ve yön varyantı sanal 67 tuşlu klavye üzerinde sıfır takılma ile canlı simüle edilir.
-- **10 Çalışan 67-Tuş Per-Key (`#13`) Şablonu + Fırça Modu:** Tek tıkla `FPS WASD Pro`, `KO Archer Bar`, `KO CC Priest`, `Karus Kızıl`, `El Morad Buz`, `Cyberpunk Neon`, `Wootility Amber` vb. şablonları donanıma kalıcı yazar + JSON tema dışa/içe aktarma.
-
-#### ⌨️ On-Board Tuş Atama (`Normal` & `Fn` Katmanı) & Canlı Test
-- **Sürükle-Bırak Tuş Paleti**, **One-Shot Layer (OSL)**, **`Fn` Kilidi**, **DKS (Dynamic Keystroke)**, **Mod-Tap** ve **8 Donanım Makro Slotu** (doğrudan klavye belleğine yazılır).
-- **Canlı Test & Kalibrasyon:** Gerçek zamanlı seyahat grafiği (**Osiloskop**), **Tuş Isı Haritası**, **Switch Bakım / Dip Mesafe (Bottom-Out)** analizi, **Gerçek USB 8000 Hz & Jitter Doğrulayıcı**, **Strafe / KO Ritim Antrenörü** ve tek tık **Sıfır Noktası Kalibrasyonu**.
-- **Power User Araçları:** `Ctrl + K` Komut Paleti, `340×54 px` Mini-Bar modu, Windows Sistem Tepsisi, tek satırlık **`KB900L:...`** profil paylaşım kodu, tek tık **ZIP Yedeği**, **Turnuva / Salt-Okunur Mod** ve **Yedek Doğrula / Diff** önizlemesi.
+- **Counter-Strike 2 (`cs2.exe`) — `8000 Hz` + Tachyon + Rappy Snappy:** `W/A/S/D` tuşlarında `0.20 mm` actuation + asimetrik **Rapid Stop** (`0.15 mm`), `A/D` derinlik öncelikli **Rappy Snappy** (Valve / FACEIT yasal; SOCD varsayılan kapalı) ve `Win` tuşu kilidi.
+- **Knight Online — Archer & CC Priest (`KnightOnLine.exe`) — `1000 Hz`:** DX9/DX11 kararlılığı için `1000 Hz`; `3, 4, 7, 8` (3'lü/5'li Ok, Minor, HP) tuşlarında `0.25 mm` + Continuous Rapid Trigger; `Enter / Esc / Tab / Caps` tuşlarında `2.00 mm` chat koruması; **`Fn + 1..8 → F1..F8`** ve **`Del/PgUp/PgDn → F1..F3`** donanım katmanı; canlı KO rol rozetleri (`R, SKL, 3X, 5X, LF, LUP, MNR, HP, MP`) ve pasif **UTC+3 BDW / JR / FT** hatırlatıcı.
+- **Masaüstü & Geliştirme (`Code.exe`, `WindowsTerminal.exe`, `chrome.exe`):** `1.40–1.50 mm` dengeli yazım + **Productivity Katmanı** (`Fn+WASD → Yön Okları`, `Fn+Q/E/M → Ses`, `Fn+1..= → F1..F12`, `Fn+Backspace → Delete`).
 
 ---
 
-### 🛡️ Güvenlik ve Anti-Cheat Mimarisi
+## ⚡ Tam Özellik Listesi
+
+1. **Performans & Sensör Kalibrasyonu (`0.10 – 3.50 mm`):** Per-key / çoklu seçim + sürükle-seç (marquee), hızlı tuş grup seçicileri, Asimetrik Rapid Trigger (`Press` / `Release` / `Continuous RT` / `Rapid Stop`), **Dip Sekme / Rebound Guard (`0–8 ms`)**, **Tepki Eğrileri & Üst Ölü Bölge**, **Rappy Snappy**, **Seçici Yüksek Tarama Odağı**, **Sıfır Noktası Kalibrasyonu** ve boşta **Dinamik Sıcaklık Drift Telafisi (`<= 0.15 mm`)**.
+2. **Aydınlatma & Tachyon Modu:** **22 donanım `SET_LED` efekti** + **10 Per-Key Custom şablonu**, Fırça (Brush) & Doldur boyama araçları, **WASAPI Ses Görselleştirici**, **DXGI Ekran Ambilight**, **Katman Bazlı RGB Göstergesi**, **AFK/Ekran Kilidi Akıllı Uyku**, **5 Keycap Renk Teması** ve `8000 Hz` **Tachyon Modu**.
+3. **Donanım Tuş Atama & Katmanlar:** **Normal** ve **`Fn` katmanları**, sürükle-bırak tuş paleti (`Temel`, `F1–F12`, `Navigasyon`, `Medya`, `KO Özel`), **One-Shot Layer (OSL)**, **Katman Kilidi (`Fn Lock`)**, **DKS (Dynamic Keystroke)**, **Mod-Tap** ve **On-Board Donanım Makroları (8 slot)**.
+4. **Canlı Test, Tanılama & Sistem Araçları:** Gerçek **USB 8000 Hz Polling & Jitter Doğrulayıcı**, **Switch Bakım & Bottom-Out Analizi**, **CS2 Counter-Strafe & KO Kombo Ritim Ölçer**, **Pasif Logitech Superlight 2 DEX Batarya Göstergesi**, **USB Selective Suspend Koruması**, **Hookless Game-Boost (`0.5 ms` timer)**, **Click-Through OSD**, **`Ctrl + K` Komut Paleti**, **Mini-Bar Modu**, **Tek Satırlık Profil Kodu (`KB900L:...`)**, **Localhost Bearer-Token REST/WS API**, **Sistem Tepsisi** ve tek tık **Tam ZIP Yedek / Geri Yükle**.
+
+---
+
+## 🛡️ Saf Donanım Mimarisi & Anti-Cheat Güvenliği
 
 <div align="center">
-  <img src="docs/architecture.svg" alt="TahaKey Saf Donanım Mimarisi ve Güvenlik Sınırı" width="100%" />
+  <img src="docs/architecture.svg" alt="TKey %100 Saf Donanım Veri Akışı ve Anti-Cheat Güvenlik Mimarisi" width="100%" />
 </div>
 
-- **Sadece İzinli Vendor HID Koleksiyonları:** Yalnızca `MI_02` (`Usage Page 0xFFFF`, `Usage 0x0002`) ve `MI_01&COL05` (`0xFFFF / 0x0001`) arayüzleri açılır; standart klavye/fare rapor arayüzlerine yazılmaz.
-- **Sıfır Hook, Sıfır Enjeksiyon, Sıfır Sanal Sürücü:** TahaKey kaynak kodunda `SetWindowsHookExW`, `SendInput`, `keybd_event`, `CreateRemoteThread`, `WriteProcessMemory`, `ViGEmBus` gibi hiçbir API yoktur (`src/audit.rs` kaynak kodu denetim testleriyle otomatik doğrulanır).
-- **DFU / Factory Reset Kilidi:** Firmware güncelleme, bootloader ve ayarları silen `SET_RESET (0x01)` komutu uygulamada kesinlikle çağrılmaz.
-- **İlk Yazım Yedeği & Turnuva Kilidi:** İlk donanım yazımından önce otomatik `backups/initial_backup_*.json` snapshot'ı oluşturulur; yedek doğrulanamazsa yazma reddedilir.
+- **Sıfır Hook, Sıfır Enjeksiyon, Sıfır Sanal Sürücü:** TKey kaynak kodunda `SetWindowsHookExW`, `SendInput`, `keybd_event`, `mouse_event`, `CreateRemoteThread`, `WriteProcessMemory`, `ViGEmBus` gibi hiçbir API bulunmaz. `src/audit.rs` test paketi her derlemede tüm `.rs` kaynaklarını otomatik tarar.
+- **Yalnızca Yetkili Vendor HID Arayüzleri:** Sadece **`MI_02`** (`0xFFFF/0x0002`, Feature Report) ve **`MI_01&COL05`** (`0xFFFF/0x0001`, canlı sensör) açılır.
+- **Sıfır Firmware/DFU Riski & Ghost Slot Koruması:** Bootloader ve `SET_RESET (0x01)` komutları uygulanmaz. İlk yazma öncesinde tüm donanım tabloları otomatik olarak `TKey_Data/backups/initial_backup_*.json` dosyasına yedeklenir; 126 slotlu matrisin yalnızca 67 fiziksel tuşu değiştirilir, **59 hayalet slot** donanım snapshot'ından korunur.
 
 ---
 
-### 🛠️ Derleme ve Kullanım
+## 📥 Hızlı Kurulum
 
-#### Hızlı Başlangıç (Son Kullanıcı)
-1. [**Releases**](https://github.com/tstman/TahaKey/releases/latest) sayfasından `TahaKey.exe` dosyasını indirin (kurulum gerektirmez, yanındaki `TahaKey_Data/` klasöründe taşınabilir çalışır).
-2. Aynı anda Havit/Rongyuan'ın kendi web veya masaüstü sürücüsü açıksa kapatın (`MI_02` çakışmasını önlemek için).
-3. `TahaKey.exe`'yi çalıştırın; çarpıya (`X`) bastığınızda arka planda sistem tepsisinde çalışmaya devam eder (tamamen kapatmak için Tepsi Sağ Tık → **Çıkış (Exit)**).
+### Hazır `.exe` İndir (Kurulum Yok)
+1. [**Releases**](https://github.com/tstman/TKey/releases/latest) sayfasından `TKey.exe` dosyasını indirin (yanındaki `TKey_Data/` klasöründe taşınabilir çalışır; eski `TahaKey_Data/` klasörünüz varsa ilk açılışta otomatik taşınır).
+2. Havit'in orijinal sürücüsü açıksa kapatın (`MI_02` arayüzüne aynı anda tek uygulama erişmelidir).
+3. `TKey.exe`'yi çalıştırın; çarpıya (`X`) bastığınızda arka planda sistem tepsisinde çalışmaya devam eder (tamamen kapatmak için Tepsi Sağ Tık → **Çıkış (Exit)**).
 
-#### CLI Tanı & Güvenli Test Bayrakları
+### CLI Tanılama Komutları
 ```powershell
-# Yalnızca salt-okunur donanım kimliği, firmware ve switch sağlığı raporu
-.\TahaKey.exe --probe
+# Donanım sürümü, aktif profil, 67-tuş sağlığı ve salt-okunur kontrol:
+.\TKey.exe --probe
 
-# USB'ye hiçbir değişiklik yazmadan yalnızca ham HID paketlerini simüle et
-.\TahaKey.exe --dry-run
+# USB'ye hiçbir şey yazmadan tüm paketleri logla (Dry-Run):
+.\TKey.exe --dry-run
 
-# Klavyedeki tüm tabloları hemen JSON yedek dosyasına al
-.\TahaKey.exe --backup
+# Mevcut klavye belleğinin tam snapshot yedeğini al:
+.\TKey.exe --backup
 
-# Canlı matris indeks eşleme yardımcısı
-.\TahaKey.exe --map-keys
+# Canlı tuş matris indeksi doğrulama aracı:
+.\TKey.exe --map-keys
 
-# Doğrudan sistem tepsisinde başlat
-.\TahaKey.exe --minimized
+# Doğrudan sistem tepsisinde simge durumunda başlat:
+.\TKey.exe --minimized
 ```
 
-#### Kaynaktan Derleme (Rust 1.85+)
-```bash
-git clone https://github.com/tstman/TahaKey.git
-cd TahaKey
+### Kaynaktan Derleme (Windows / `x86_64-pc-windows-gnullvm`)
+```powershell
+git clone https://github.com/tstman/TKey.git
+cd TKey
 cargo test
 cargo build --release
 ```
-*(Derlenen dosya `target/release/TahaKey.exe` konumunda oluşur.)*
+*(Derlenen dosya `target/release/TKey.exe` konumunda oluşur; dış araç gerektirmeden gömülü `.ico` ve `windows_subsystem = "windows"` ile konsol penceresi açmadan çalışır.)*
 
 ---
 
-## 🇬🇧 English
+## ❓ Sıkça Sorulan Sorular (FAQ / SEO)
 
-**TahaKey** is an open-source, pure-hardware desktop configuration suite for the **Havit Gamenote KB900L** (67-key compact 65%, Hall-Effect magnetic switches, `0.10–3.50 mm`, up to `8000 Hz`, Rongyuan RY5088 `VID: 0x3151 / PID: 0x502D`), written in pure **Rust** (`eframe/egui` + `windows-native hidapi`).
+- **Havit KB9000L driver arıyorum, bu program uyumlu mu?**
+  Evet. Piyasada ve Google aramalarında sıkça **KB9000L** olarak yazılan model, Havit'in **Gamenote KB900L** (`0x3151:0x502D`, 67 tuş %65 Hall Effect) klavyesidir. TKey bu donanımın tam yerel sürücüsü ve kontrol programıdır.
+- **TKey kapalıyken yaptığım ayarlar (0.2 mm, Rapid Trigger, F1-F8, RGB) geçerliliğini korur mu?**
+  Evet. Tüm ayarlar doğrudan klavyenin kendi mikrodenetleyicisine (on-board memory) yazılır; isterseniz uygulamayı tamamen kapatıp kullanmaya devam edebilirsiniz.
+- **CS2 FACEIT veya Knight Online XIGNCODE3 ile sorun çıkarır mı?**
+  Hayır. TKey içinde klavye/fare dinleyen global hook veya tuş gönderen yazılım makro motoru bulunmaz; yalnızca klavyeye donanım yapılandırma raporları yazar.
 
-It compiles into a single **`~7.3 MB` native Windows binary** with zero WebView/Chromium overhead, zero global input hooks (`SetWindowsHookExW`), zero synthetic key injection (`SendInput`), and zero virtual controller drivers. Everything is stored directly in your keyboard's onboard memory.
+---
 
-### Highlights
-- **67-Key Exact Matrix & 59 Ghost-Slot Protection:** Reads/merges hardware snapshots before every 126-entry write so untouched calibration slots can never be overwritten.
-- **Safety Gate & Diff Validation:** Automatically captures an untouched `initial_backup_*.json` before the first hardware mutation, includes a Read-Only / Tournament Mode (`DeviceTransport::set_read_only`), dry-run backup diff inspection, and retention pruning.
-- **Precision Hall-Effect Tuning:** Per-key actuation (`0.10–3.50 mm`), independent press/release Rapid Trigger + Continuous RT, Top Deadzone & Response Curves, Rebound Guard (`0–8 ms`), **Rappy Snappy** depth priority, optional SOCD, Auto-Zero thermal drift compensation, and `8000 Hz` **Tachyon Mode** with automatic lighting state save/restore.
-- **22 Hardware MCU Lighting Effects + Live Preview:** Real-time 30 FPS zero-alloc 67-key preview covering all working `SET_LED` effects and directional variants (`Wave` 4-way, `Snake`, `Kaleidoscope`, `LineWave`, `CircleWave`, `Fireworks`) with verified color-mode bits (`8 = Rainbow`, `7 = Fixed`) and 10 one-click Per-Key `#13` presets.
-- **On-Board Remap & Live Diagnostics:** Normal/`Fn` layer drag-and-drop editor, One-Shot Layer, `Fn` Lock, DKS, Mod-Tap, 8 onboard macro slots, real-time oscilloscope, key heatmap, bottom-out maintenance monitor, USB `8000 Hz` / jitter verifier, and compressed single-line `KB900L:...` profile share codes.
+## 🇬🇧 English Overview
 
-### CLI & Build
+**TKey** is an open-source, pure-hardware desktop driver and configuration suite for the **Havit Gamenote KB900L** (frequently searched as **KB9000L** — 67-key compact 65%, Hall-Effect magnetic switches, `0.10–3.50 mm`, up to `8000 Hz`, Rongyuan RY5088 `VID: 0x3151 / PID: 0x502D`), written in pure **Rust** (`eframe/egui` + `windows-native hidapi`).
+
+### Key Capabilities
+- **Zero Bloat, Portable Single Binary:** ~7.6 MB standalone executable with portable `TKey_Data/` storage, embedded multi-res icon, and tray minimization (`--minimized`).
+- **Hall-Effect Precision Tuning:** Per-key Actuation (`0.10–3.50 mm`), Rapid Trigger, Asymmetric **Rapid Stop**, **Rebound Guard**, Response Curves & Top Deadzone, **Rappy Snappy** (depth-priority A/D), DKS, Mod-Tap, Dynamic Auto-Zero Drift Compensation, and `8000 Hz` Tachyon Mode.
+- **Live Switch & Matrix Visualizations:** Animated magnetic switch cutaway, live travel oscilloscope, 67-key bottom-to-top fill matrix, Counter-Strafe / Combo rhythm analyzer, and true USB polling/jitter validator.
+- **Hardware RGB & Anti-Cheat Safety:** 22 hardware `SET_LED` effects, 10 Per-Key custom presets, live 30 FPS preview, zero global hooks (`SetWindowsHookExW = 0`), zero input injection (`SendInput = 0`), zero virtual drivers, automatic pre-write snapshot backups, and 59 ghost-slot preservation enforced by build-time audit tests (`src/audit.rs`).
+
+### Build & Diagnostics
 ```powershell
 cargo test
 cargo build --release
-.\target\release\TahaKey.exe --probe
-.\target\release\TahaKey.exe --dry-run
+.\target\release\TKey.exe --probe
+.\target\release\TKey.exe --dry-run
 ```
 
----
-
-<div align="center">
-
-**Havit Gamenote KB900L (`3151:502D`)** topluluğu için geliştirildi • **MIT Lisansı**
-
-</div>
+## 📄 Lisans
+[MIT License](LICENSE) — Havit Gamenote KB900L topluluğu için açık kaynak olarak geliştirilmiştir.

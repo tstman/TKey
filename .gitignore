@@ -3,6 +3,7 @@ backups/
 exports/
 data/
 TahaKey_Data/
+TKey_Data/
 *.log
 profiles.json
 config.json

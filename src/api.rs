@@ -96,7 +96,7 @@ impl LocalApiServer {
         let token_t = self.token.clone();
 
         std::thread::Builder::new()
-            .name("tahakey-local-api".into())
+            .name("tkey-local-api".into())
             .spawn(move || {
                 while !stop_t.lock().map(|g| *g).unwrap_or(true) {
                     match listener.accept() {
@@ -107,7 +107,7 @@ impl LocalApiServer {
                             let tx_c = tx_t.clone();
                             let token_c = token_t.clone();
                             std::thread::Builder::new()
-                                .name("tahakey-api-client".into())
+                                .name("tkey-api-client".into())
                                 .spawn(move || {
                                     let _ = handle_client(stream, &status_c, &tx_c, &token_c);
                                 })
@@ -191,7 +191,7 @@ fn handle_client(
                     .unwrap_or(vv)
                     .trim()
                     .to_string();
-            } else if kl == "x-tahakey-token" {
+            } else if kl == "x-tkey-token" || kl == "x-tahakey-token" {
                 provided_token = vv.to_string();
             }
         }
@@ -308,7 +308,7 @@ fn format_status_json(s: &ApiStatusSnapshot) -> String {
         .map(|b| b.to_string())
         .unwrap_or_else(|| "null".into());
     format!(
-        r#"{{"app":"TahaKey","connected":{},"loaded_profile":{},"profile_source":{},"polling_hz":{},"tachyon":{},"layer_locked":{},"osl_armed":{},"dex_battery":{},"dirty_changes":{}}}"#,
+        r#"{{"app":"TKey","connected":{},"loaded_profile":{},"profile_source":{},"polling_hz":{},"tachyon":{},"layer_locked":{},"osl_armed":{},"dex_battery":{},"dirty_changes":{}}}"#,
         s.connected,
         json_escape(&s.loaded_profile),
         json_escape(&s.profile_source),
@@ -452,7 +452,7 @@ mod tests {
 
         let (c1, b1) = route_http_request("GET", "/status", &status, &tx);
         assert_eq!(c1, "200 OK");
-        assert!(b1.contains("\"app\":\"TahaKey\""));
+        assert!(b1.contains("\"app\":\"TKey\""));
         assert!(b1.contains("Knight Online"));
 
         let (c2, _) = route_http_request("POST", "/profile/CS2", &status, &tx);

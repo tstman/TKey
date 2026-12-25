@@ -1331,7 +1331,7 @@ impl App {
                     self.osl_armed = !self.osl_armed;
                     if self.osl_armed {
                         self.notify_osd(
-                            "TahaKey · One-Shot Layer",
+                            "TKey · One-Shot Layer",
                             "Fn HAZIR: Sıradaki tuş üst katmandan gönderilecek",
                             [0x38, 0xBD, 0xF8],
                         );
@@ -1525,7 +1525,7 @@ impl App {
             }
         }
         if let Some(tray) = &self.tray {
-            let mut tip = format!("TahaKey · Yüklü: {}", self.hw_loaded_profile_name);
+            let mut tip = format!("TKey · Yüklü: {}", self.hw_loaded_profile_name);
             if let Some(r) = self.poll_rate {
                 tip.push_str(&format!(" · {r} Hz"));
             }
@@ -1598,7 +1598,7 @@ impl App {
                         self.apply_profile_to_keyboard_with_source(&p, true, ProfileSource::LocalApi);
                         self.trigger_profile_flash(p.flash_rgb);
                         self.notify_osd(
-                            format!("TahaKey · {}", p.name),
+                            format!("TKey · {}", p.name),
                             "Yerel API ile klavyeye yüklendi",
                             p.flash_rgb,
                         );
@@ -1819,7 +1819,7 @@ impl App {
         self.selected_profile_name = profile.name.clone();
         self.apply_profile_to_keyboard_with_source(&profile, true, ProfileSource::AutoExe);
         self.notify_osd(
-            format!("TahaKey · {}", profile.name),
+            format!("TKey · {}", profile.name),
             format!(
                 "Otomatik (.exe) · {}",
                 profile
@@ -1886,7 +1886,7 @@ impl App {
             true,
             "JSON Tema Dışa Aktar",
             &[("JSON Tema (*.json)", "*.json")],
-            Some("tahakey_theme.json"),
+            Some("tkey_theme.json"),
             Some("json"),
         );
     }
@@ -1897,7 +1897,7 @@ impl App {
             true,
             "Tam ZIP Yedeği Dışa Aktar",
             &[("ZIP Yedeği (*.zip)", "*.zip")],
-            Some("TahaKey_Yedek.zip"),
+            Some("TKey_Yedek.zip"),
             Some("zip"),
         );
     }
@@ -2095,7 +2095,7 @@ impl App {
         self.apply_profile_to_keyboard_with_source(&next, true, ProfileSource::ShortcutCycle);
         self.trigger_profile_flash(next.flash_rgb);
         self.notify_osd(
-            format!("TahaKey · {}", next.name),
+            format!("TKey · {}", next.name),
             format!(
                 "Kısayol Geçişi · {}",
                 next.rate.map(|r| format!("{r} Hz")).unwrap_or_else(|| "Aktif".into())
@@ -2130,7 +2130,7 @@ impl App {
             });
         }
         self.notify_osd(
-            "TahaKey · Katman Kilidi",
+            "TKey · Katman Kilidi",
             if locked { "Fn Kilidi AÇIK (1–8 = F1–F8)" } else { "Fn Kilidi KAPALI (Normal)" },
             [0xA8, 0x55, 0xF7],
         );
@@ -2193,7 +2193,7 @@ impl App {
                     });
                 }
                 self.notify_osd(
-                    "TahaKey · Tachyon Modu AÇIK",
+                    "TKey · Tachyon Modu AÇIK",
                     "8000 Hz Tarama Öncelikli Statik RGB",
                     [0xA8, 0x55, 0xF7],
                 );
@@ -2211,7 +2211,7 @@ impl App {
                 });
             }
             self.notify_osd(
-                "TahaKey · Tachyon Modu KAPALI",
+                "TKey · Tachyon Modu KAPALI",
                 "Önceki RGB aydınlatma efekti geri yüklendi",
                 [0x38, 0xBD, 0xF8],
             );
@@ -2811,10 +2811,10 @@ impl App {
                     if logo_resp.clicked() {
                         self.show_about = !self.show_about;
                     }
-                    logo_resp.on_hover_text("TahaKey · Havit Gamenote KB900L · Saf Donanım Modu");
+                    logo_resp.on_hover_text("TKey · Havit Gamenote KB900L · Saf Donanım Modu");
                     ui.add_space(2.0);
                     ui.label(
-                        RichText::new("TahaKey")
+                        RichText::new("TKey")
                             .size(10.0)
                             .strong()
                             .color(theme::YELLOW),
@@ -2942,7 +2942,7 @@ impl App {
                     );
                     let tip = if self.status.connected {
                         format!(
-                            "TahaKey · Yüklü: {} ({})\nKB900L Bağlı · {} · FW {} · {}",
+                            "TKey · Yüklü: {} ({})\nKB900L Bağlı · {} · FW {} · {}",
                             self.hw_loaded_profile_name,
                             self.hw_loaded_source.label(),
                             self.status.interface,
@@ -2953,7 +2953,7 @@ impl App {
                         )
                     } else {
                         format!(
-                            "TahaKey · Seçili: {}\nKB900L aranıyor (0x3151:0x502D MI_02) — Yeniden bağlanmak için tıkla",
+                            "TKey · Seçili: {}\nKB900L aranıyor (0x3151:0x502D MI_02) — Yeniden bağlanmak için tıkla",
                             self.hw_loaded_profile_name
                         )
                     };
@@ -3239,13 +3239,13 @@ impl App {
     fn draw_modals(&mut self, ctx: &egui::Context) {
         if self.show_about {
             let mut open = self.show_about;
-            egui::Window::new("TahaKey · Havit Gamenote KB900L")
+            egui::Window::new("TKey · Havit Gamenote KB900L")
                 .open(&mut open)
                 .collapsible(false)
                 .resizable(false)
                 .show(ctx, |ui| {
                     ui.label(
-                        RichText::new("TahaKey — Havit Gamenote KB900L (67 Tuş %65 Hall Effect)")
+                        RichText::new("TKey — Havit Gamenote KB900L (67 Tuş %65 Hall Effect)")
                             .strong()
                             .color(theme::YELLOW),
                     );
@@ -3353,7 +3353,7 @@ impl App {
                         }
                     }
                     ConfirmAction::FactoryReset => {
-                        ui.label("Tüm TahaKey ayarları ve kullanıcı profilleri fabrika varsayılanlarına sıfırlansın mı?");
+                        ui.label("Tüm TKey ayarları ve kullanıcı profilleri fabrika varsayılanlarına sıfırlansın mı?");
                         ui.label(
                             RichText::new("Güvenlik yedeğiniz (backups/initial_backup_*.json) korunur.")
                                 .small()
@@ -3419,7 +3419,7 @@ impl App {
                                         tabs::profiles::select_profile(self, &def);
                                         self.apply_profile_to_keyboard(&def, true);
                                     }
-                                    self.push_toast("TahaKey fabrika ayarlarına sıfırlandı", false);
+                                    self.push_toast("TKey fabrika ayarlarına sıfırlandı", false);
                                 }
                                 Err(e) => self.push_toast(format!("Sıfırlama hatası: {e}"), true),
                             },
@@ -3458,7 +3458,7 @@ impl App {
         }
 
         let screen = ctx.screen_rect();
-        egui::Area::new(egui::Id::new("tahakey_write_backdrop"))
+        egui::Area::new(egui::Id::new("tkey_write_backdrop"))
             .fixed_pos(screen.min)
             .order(egui::Order::Middle)
             .interactable(false)
@@ -3487,7 +3487,7 @@ impl App {
             .as_secs_f32();
 
         let mut dismiss = false;
-        egui::Area::new(egui::Id::new("tahakey_write_overlay"))
+        egui::Area::new(egui::Id::new("tkey_write_overlay"))
             .anchor(egui::Align2::CENTER_CENTER, [0.0, 0.0])
             .order(egui::Order::Foreground)
             .show(ctx, |ui| {
@@ -3508,7 +3508,7 @@ impl App {
                         // Top header row: eyebrow + source & big percentage badge
                         ui.horizontal(|ui| {
                             ui.vertical(|ui| {
-                                theme::eyebrow(ui, "TAHAKEY DONANIM SENKRONİZASYONU");
+                                theme::eyebrow(ui, "TKEY DONANIM SENKRONİZASYONU");
                                 ui.add_space(2.0);
                                 ui.label(
                                     RichText::new(&ov.profile_name)

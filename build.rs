@@ -1,5 +1,5 @@
-//! Generates the multi-resolution TahaKey `.ico` icon (obsidian `#0B0D11` keycap + `#FACC15` amber switch & `TK` monogram)
-//! and embeds a native Windows COFF `.rsrc` section into `TahaKey.exe` without external tools.
+//! Generates the multi-resolution TKey `.ico` icon (obsidian `#0B0D11` keycap + `#FACC15` amber switch & `TK` monogram)
+//! and embeds a native Windows COFF `.rsrc` section into `TKey.exe` without external tools.
 
 use std::env;
 use std::fs;
@@ -16,14 +16,19 @@ fn main() {
     let sizes = [16usize, 32, 48, 256];
     let mut dibs = Vec::with_capacity(sizes.len());
     for &sz in &sizes {
-        let rgba = render_tahakey_icon(sz);
+        let rgba = render_tkey_icon(sz);
         dibs.push((sz, make_dib(&rgba, sz)));
     }
 
-    // Write standalone assets/tahakey.ico for tray / desktop shortcuts / verification
+    // Write standalone assets/tkey.ico for tray / desktop shortcuts / verification
     if let Ok(manifest) = env::var("CARGO_MANIFEST_DIR") {
-        let ico_path = PathBuf::from(manifest).join("assets").join("tahakey.ico");
-        let _ = fs::create_dir_all(ico_path.parent().unwrap());
+        let assets_dir = PathBuf::from(manifest).join("assets");
+        let _ = fs::create_dir_all(&assets_dir);
+        let old_ico = assets_dir.join("tahakey.ico");
+        if old_ico.exists() {
+            let _ = fs::remove_file(&old_ico);
+        }
+        let ico_path = assets_dir.join("tkey.ico");
         let ico_bytes = build_ico_file(&dibs);
         let _ = fs::write(&ico_path, &ico_bytes);
     }
@@ -31,14 +36,14 @@ fn main() {
     // Build native COFF object (.rsrc section) + archive for rust-lld
     if let Ok(out_dir) = env::var("OUT_DIR") {
         let obj = build_rsrc_coff(&dibs);
-        let obj_path = PathBuf::from(&out_dir).join("tahakey_icon.o");
-        fs::write(&obj_path, &obj).expect("failed to write tahakey_icon.o");
+        let obj_path = PathBuf::from(&out_dir).join("tkey_icon.o");
+        fs::write(&obj_path, &obj).expect("failed to write tkey_icon.o");
         println!("cargo:rustc-link-arg={}", obj_path.display());
     }
 }
 
 /// Renders an obsidian `#0B0D11` keycap tile with `#FACC15` amber magnetic switch accents & crisp `TK` monogram.
-fn render_tahakey_icon(sz: usize) -> Vec<[u8; 4]> {
+fn render_tkey_icon(sz: usize) -> Vec<[u8; 4]> {
     let mut buf = vec![[0u8; 4]; sz * sz];
     let s = sz as f32;
     let r = s * 0.20;
@@ -101,7 +106,7 @@ fn render_tahakey_icon(sz: usize) -> Vec<[u8; 4]> {
                 && ((ny - 0.51) - k_dx * 1.05).abs() <= 0.068;
 
             if in_t_top || in_t_stem || in_k_stem || k_up || k_dn {
-                col = [0xFA, 0xCC, 0x15, 255]; // #FACC15 Wootility/TahaKey Amber
+                col = [0xFA, 0xCC, 0x15, 255]; // #FACC15 Wootility/TKey Amber
             }
 
             col[3] = (aa * 255.0).round() as u8;

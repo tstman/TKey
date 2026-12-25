@@ -1,4 +1,4 @@
-//! Dependency-free PKZIP archive exporter/importer & factory reset for `TahaKey_Data/`.
+//! Dependency-free PKZIP archive exporter/importer & factory reset for `TKey_Data/`.
 //! Produces standard Stored (`method = 0`) ZIP files with CRC32 verification compatible with
 //! Windows Explorer, 7-Zip, and standard unzip tools.
 

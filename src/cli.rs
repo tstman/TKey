@@ -43,14 +43,14 @@ pub fn parse_args() -> Result<Args, String> {
 }
 
 pub const HELP: &str = "\
-KB900L Control — offline configuration for the Havit Gamenote KB900L
+TKey — Offline pure-hardware control suite for Havit Gamenote KB900L (3151:502D)
 
 Usage:
-  kb900l-ctl                     Open the graphical app (six tabs)
-  kb900l-ctl --probe             Read-only device and health report
-  kb900l-ctl --map-keys          Calibrate flagged matrix indices interactively
-  kb900l-ctl --backup            Read a full snapshot and save a backup
-  kb900l-ctl --dry-run           With any mode: build/log writes, never send them
+  TKey.exe                     Open the graphical app (six tabs)
+  TKey.exe --probe             Read-only device and health report
+  TKey.exe --map-keys          Calibrate flagged matrix indices interactively
+  TKey.exe --backup            Read a full snapshot and save a backup
+  TKey.exe --dry-run           With any mode: build/log writes, never send them
 
 Environment:
   KB900L_HOME       Override the data folder
@@ -77,7 +77,7 @@ pub fn run() -> i32 {
         return 0;
     }
     if args.version {
-        println!("kb900l-ctl {}", env!("CARGO_PKG_VERSION"));
+        println!("TKey {}", env!("CARGO_PKG_VERSION"));
         return 0;
     }
     if !args.probe && !args.map_keys && !args.backup {

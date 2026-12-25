@@ -1,6 +1,6 @@
 //! Source-level anti-cheat / hardware-safety audit (test only).
 //!
-//! TahaKey is a *pure hardware* tool. These tests walk every `.rs` file under
+//! TKey is a *pure hardware* tool. These tests walk every `.rs` file under
 //! `src/`, strip comments and string literals, and fail the build if code ever
 //! starts calling global input hooks, input injection, remote-process APIs, or
 //! the firmware `SET_RESET` command. They cannot be bypassed by documentation

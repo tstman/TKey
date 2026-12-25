@@ -1,51 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 380" width="1120" height="380" role="img" aria-label="TahaKey Knight Online and CS2 67-Key Hardware Profiles">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 410" width="1160" height="410" role="img" aria-label="TKey Knight Online, CS2 and Productivity 67-Key Hardware Profiles">
   <defs>
     <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0B0D11"/>
+      <stop offset="0%" stop-color="#090B0F"/>
       <stop offset="100%" stop-color="#121723"/>
     </linearGradient>
+    <pattern id="pdot" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#232B3D" opacity="0.4"/>
+    </pattern>
   </defs>
 
-  <rect width="1120" height="380" rx="16" fill="url(#pbg)" stroke="#1E2330" stroke-width="2"/>
-  <text x="36" y="40" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2">HAZIR OYUN &amp; ÜRETKENLİK PROFİLLERİ · OTOMATİK .EXE GEÇİŞİ</text>
-  <text x="36" y="68" fill="#F3F4F6" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700">67 Tuşlu Hall-Effect Kalibrasyon Haritaları</text>
+  <rect width="1160" height="410" rx="18" fill="url(#pbg)" stroke="#1E2536" stroke-width="2"/>
+  <rect width="1160" height="410" rx="18" fill="url(#pdot)"/>
+
+  <text x="38" y="42" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.2">OTOMATİK ÖN PLAN .EXE GEÇİŞİ · YERLEŞİK 67-TUŞ PROFİL ŞABLONLARI</text>
+  <text x="38" y="72" fill="#F3F4F6" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="800">TKey Hall-Effect Kalibrasyon Profilleri (0.10 – 3.50 mm)</text>
 
   <!-- Card 1: CS2 -->
-  <rect x="36" y="92" width="336" height="254" rx="12" fill="#151922" stroke="#FACC15" stroke-opacity="0.55" stroke-width="1.5"/>
-  <rect x="52" y="108" width="96" height="24" rx="6" fill="#FACC15" fill-opacity="0.18"/>
-  <text x="100" y="124" text-anchor="middle" fill="#FACC15" font-family="Consolas, monospace" font-size="11.5" font-weight="700">cs2.exe · 8K Hz</text>
-  <text x="52" y="156" fill="#F3F4F6" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700">Counter-Strike 2</text>
-  <text x="52" y="184" fill="#38BDF8" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">• WASD: 0.20 mm + Rapid Trigger (0.15 mm)</text>
-  <text x="52" y="209" fill="#A855F7" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">• Tachyon Modu: AÇIK (0.125 ms Tarama)</text>
-  <text x="52" y="234" fill="#22C55E" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">• Rappy Snappy (A/D): Derinlik Önceliği</text>
-  <text x="52" y="259" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Diğer Tuşlar: 1.00 mm · Win-Key Kilitli</text>
-  <text x="52" y="284" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="12">• SOCD Kapalı (Valve / FACEIT Kurallarına Uygun)</text>
-  <rect x="52" y="302" width="304" height="28" rx="6" fill="#0E121A" stroke="#232938"/>
-  <text x="204" y="320" text-anchor="middle" fill="#FACC15" font-family="Consolas, monospace" font-size="11.5">İmza RGB Flaş: Amber Altın (#FACC15)</text>
+  <rect x="38" y="96" width="346" height="280" rx="14" fill="#141824" stroke="#FACC15" stroke-opacity="0.60" stroke-width="1.6"/>
+  <rect x="54" y="114" width="114" height="26" rx="13" fill="#FACC15" fill-opacity="0.16" stroke="#FACC15" stroke-opacity="0.4"/>
+  <text x="111" y="131" text-anchor="middle" fill="#FACC15" font-family="Consolas, monospace" font-size="11.5" font-weight="700">cs2.exe · 8K Hz</text>
+  <rect x="176" y="114" width="94" height="26" rx="13" fill="#A855F7" fill-opacity="0.18" stroke="#A855F7" stroke-opacity="0.45"/>
+  <text x="223" y="131" text-anchor="middle" fill="#A855F7" font-family="Consolas, monospace" font-size="11.5" font-weight="700">TACHYON</text>
+  <text x="54" y="166" fill="#F3F4F6" font-family="Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="800">Counter-Strike 2</text>
+  <text x="54" y="196" fill="#38BDF8" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">• WASD: 0.20 mm + Rapid Trigger (0.15 mm)</text>
+  <text x="54" y="222" fill="#A855F7" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">• Rapid Stop Asimetrik Fren + 8000 Hz Tarama</text>
+  <text x="54" y="248" fill="#22C55E" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">• Rappy Snappy (A/D): Derinlik Önceliği</text>
+  <text x="54" y="274" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Diğer Tuşlar: 1.00 mm · Win-Key Kilitli</text>
+  <text x="54" y="300" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="12">• SOCD Kapalı (Valve / FACEIT Kurallarına Uygun)</text>
+  <rect x="54" y="326" width="314" height="32" rx="8" fill="#0B0E16" stroke="#252D40"/>
+  <text x="211" y="346" text-anchor="middle" fill="#FACC15" font-family="Consolas, monospace" font-size="11.5">İmza RGB Flaş: Amber Altın (#FACC15)</text>
 
   <!-- Card 2: Knight Online Archer -->
-  <rect x="392" y="92" width="336" height="254" rx="12" fill="#151922" stroke="#22C55E" stroke-opacity="0.55" stroke-width="1.5"/>
-  <rect x="408" y="108" width="160" height="24" rx="6" fill="#22C55E" fill-opacity="0.18"/>
-  <text x="488" y="124" text-anchor="middle" fill="#22C55E" font-family="Consolas, monospace" font-size="11.5" font-weight="700">KnightOnLine.exe · 1K Hz</text>
-  <text x="408" y="156" fill="#F3F4F6" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700">KO Rogue / Archer &amp; Priest</text>
-  <text x="408" y="184" fill="#FACC15" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">• 3, 4, 7, 8 (Ok/Minor/Pot): 0.25 mm + Cont. RT</text>
-  <text x="408" y="209" fill="#38BDF8" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">• 1, 2, 9 &amp; 5, 6, Z, R, WASD: 0.40–0.50 mm + RT</text>
-  <text x="408" y="234" fill="#EF4444" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">• Enter / Esc / Tab / Caps: 2.00 mm Chat Koruması</text>
-  <text x="408" y="259" fill="#A855F7" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Fn+1..8 → F1..F8 + Del/PgUp/PgDn → F1..F3</text>
-  <text x="408" y="284" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Canlı KO Rozetleri + TR BDW/JR/FT Hatırlatıcı</text>
-  <rect x="408" y="302" width="304" height="28" rx="6" fill="#0E121A" stroke="#232938"/>
-  <text x="560" y="320" text-anchor="middle" fill="#22C55E" font-family="Consolas, monospace" font-size="11.5">Alt Profil: KO CC Priest (Heal/Cure 0.30mm RT)</text>
+  <rect x="407" y="96" width="346" height="280" rx="14" fill="#141824" stroke="#22C55E" stroke-opacity="0.60" stroke-width="1.6"/>
+  <rect x="423" y="114" width="176" height="26" rx="13" fill="#22C55E" fill-opacity="0.16" stroke="#22C55E" stroke-opacity="0.4"/>
+  <text x="511" y="131" text-anchor="middle" fill="#22C55E" font-family="Consolas, monospace" font-size="11.5" font-weight="700">KnightOnLine.exe · 1K Hz</text>
+  <rect x="607" y="114" width="84" height="26" rx="13" fill="#FACC15" fill-opacity="0.16" stroke="#FACC15" stroke-opacity="0.4"/>
+  <text x="649" y="131" text-anchor="middle" fill="#FACC15" font-family="Consolas, monospace" font-size="11.5" font-weight="700">3-5 COMBO</text>
+  <text x="423" y="166" fill="#F3F4F6" font-family="Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="800">KO Rogue / Archer &amp; Priest</text>
+  <text x="423" y="196" fill="#FACC15" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">• 3, 4, 7, 8 (Ok/Minor/Pot): 0.25 mm + Cont. RT</text>
+  <text x="423" y="222" fill="#38BDF8" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">• 1, 2, 9 &amp; 5, 6, Z, R, WASD: 0.40–0.50 mm + RT</text>
+  <text x="423" y="248" fill="#EF4444" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">• Enter / Esc / Tab / Caps: 2.00 mm Chat Koruması</text>
+  <text x="423" y="274" fill="#A855F7" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Fn+1..8 → F1..F8 + Del/PgUp/PgDn → F1..F3</text>
+  <text x="423" y="300" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Canlı Rol Rozetleri + TR BDW/JR/FT Hatırlatıcı</text>
+  <rect x="423" y="326" width="314" height="32" rx="8" fill="#0B0E16" stroke="#252D40"/>
+  <text x="580" y="346" text-anchor="middle" fill="#22C55E" font-family="Consolas, monospace" font-size="11.5">Alt Profil: KO CC Priest (Heal/Cure 0.30mm RT)</text>
 
   <!-- Card 3: Productivity & Studio -->
-  <rect x="748" y="92" width="336" height="254" rx="12" fill="#151922" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5"/>
-  <rect x="764" y="108" width="168" height="24" rx="6" fill="#38BDF8" fill-opacity="0.18"/>
-  <text x="848" y="124" text-anchor="middle" fill="#38BDF8" font-family="Consolas, monospace" font-size="11.5" font-weight="700">Masaüstü &amp; Kod · 1K Hz</text>
-  <text x="764" y="156" fill="#F3F4F6" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700">Productivity &amp; RGB Stüdyo</text>
-  <text x="764" y="184" fill="#F3F4F6" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">• 1.40–1.50 mm Sıfır Çift Basım Yazım Profili</text>
-  <text x="764" y="209" fill="#38BDF8" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">• Fn+WASD → Yön Okları | Fn+Q/E/M → Ses</text>
-  <text x="764" y="234" fill="#A855F7" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">• Fn+1..= → F1..F12 | Fn+BS → Delete</text>
-  <text x="764" y="259" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="12">• 22 Donanım RGB Efekti + 10 Per-Key Şablon</text>
-  <text x="764" y="284" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Osiloskop, Isı Haritası, 8K Jitter Doğrulayıcı</text>
-  <rect x="764" y="302" width="304" height="28" rx="6" fill="#0E121A" stroke="#232938"/>
-  <text x="916" y="320" text-anchor="middle" fill="#38BDF8" font-family="Consolas, monospace" font-size="11.5">Code.exe / Terminal / Chrome Oto-Geçiş</text>
+  <rect x="776" y="96" width="346" height="280" rx="14" fill="#141824" stroke="#38BDF8" stroke-opacity="0.60" stroke-width="1.6"/>
+  <rect x="792" y="114" width="174" height="26" rx="13" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.4"/>
+  <text x="879" y="131" text-anchor="middle" fill="#38BDF8" font-family="Consolas, monospace" font-size="11.5" font-weight="700">Masaüstü &amp; Kod · 1K Hz</text>
+  <rect x="974" y="114" width="94" height="26" rx="13" fill="#22C55E" fill-opacity="0.16" stroke="#22C55E" stroke-opacity="0.4"/>
+  <text x="1021" y="131" text-anchor="middle" fill="#22C55E" font-family="Consolas, monospace" font-size="11.5" font-weight="700">FN LAYER</text>
+  <text x="792" y="166" fill="#F3F4F6" font-family="Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="800">Productivity &amp; RGB Stüdyo</text>
+  <text x="792" y="196" fill="#F3F4F6" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">• 1.40–1.50 mm Sıfır Çift Basım Yazım Profili</text>
+  <text x="792" y="222" fill="#38BDF8" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">• Fn+WASD → Yön Okları | Fn+Q/E/M → Ses</text>
+  <text x="792" y="248" fill="#A855F7" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">• Fn+1..= → F1..F12 | Fn+BS → Delete</text>
+  <text x="792" y="274" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="12">• 22 Donanım RGB Efekti + 10 Per-Key Şablon</text>
+  <text x="792" y="300" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Osiloskop, Isı Haritası, 8K Jitter Doğrulayıcı</text>
+  <rect x="792" y="326" width="314" height="32" rx="8" fill="#0B0E16" stroke="#252D40"/>
+  <text x="949" y="346" text-anchor="middle" fill="#38BDF8" font-family="Consolas, monospace" font-size="11.5">Code.exe / Terminal / Chrome Oto-Geçiş</text>
 </svg>

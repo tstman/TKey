@@ -53,7 +53,7 @@ fn watch_loop(tx: Sender<ForegroundInfo>, stop: Arc<AtomicBool>) {
     let own_name = std::env::current_exe()
         .ok()
         .and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned()))
-        .unwrap_or_else(|| "TahaKey.exe".to_string());
+        .unwrap_or_else(|| "TKey.exe".to_string());
     let mut candidate = String::new();
     let mut candidate_name = String::new();
     let mut candidate_title = String::new();

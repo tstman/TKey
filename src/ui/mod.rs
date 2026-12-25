@@ -16,11 +16,11 @@ pub fn run(dry_run: bool, minimized: bool) -> i32 {
             .with_inner_size([1280.0, 860.0])
             .with_min_inner_size([1080.0, 700.0])
             .with_visible(!minimized)
-            .with_title("TahaKey — KB900L Saf Donanım Kontrol"),
+            .with_title("TKey — Havit Gamenote KB900L Saf Donanım Kontrol"),
         ..Default::default()
     };
     match eframe::run_native(
-        "TahaKey",
+        "TKey",
         options,
         Box::new(move |cc| Ok(Box::new(app::App::new(cc, dry_run, minimized)))),
     ) {

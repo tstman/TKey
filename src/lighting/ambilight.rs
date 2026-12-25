@@ -52,7 +52,7 @@ impl AmbilightEngine {
         let stop_t = stop.clone();
 
         std::thread::Builder::new()
-            .name("tahakey-ambilight".into())
+            .name("tkey-ambilight".into())
             .spawn(move || {
                 loop {
                     if stop_t.lock().map(|g| *g).unwrap_or(true) {

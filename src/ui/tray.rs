@@ -198,7 +198,7 @@ pub struct Tray {
 impl Tray {
     pub fn new(auto_enabled: bool) -> Result<Self, String> {
         let menu = Menu::new();
-        let show = MenuItem::with_id("show", "TahaKey'i Aç (Göster)", true, None);
+        let show = MenuItem::with_id("show", "TKey'i Aç (Göster)", true, None);
         let hide = MenuItem::with_id("hide", "Tepsiye Gizle", true, None);
         let auto = CheckMenuItem::with_id(
             "auto",
@@ -261,7 +261,7 @@ impl Tray {
 
         let icon = make_icon().ok();
         let mut builder = TrayIconBuilder::new()
-            .with_tooltip("TahaKey — KB900L")
+            .with_tooltip("TKey — Havit KB900L")
             .with_menu(Box::new(menu))
             .with_menu_on_left_click(false);
         if let Some(icon) = icon {
@@ -287,7 +287,7 @@ impl Tray {
     }
 }
 
-/// Generates a crisp 32x32 TahaKey obsidian + amber `TK` glyph in memory.
+/// Generates a crisp 32x32 TKey obsidian + amber `TK` glyph in memory.
 fn make_icon() -> Result<Icon, String> {
     let mut rgba = vec![0u8; 32 * 32 * 4];
     for y in 0..32usize {
