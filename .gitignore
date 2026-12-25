@@ -1,0 +1,9 @@
+target/
+backups/
+exports/
+data/
+TahaKey_Data/
+*.log
+profiles.json
+config.json
+snapshot*.json

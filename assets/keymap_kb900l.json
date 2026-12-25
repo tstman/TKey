@@ -1,0 +1,686 @@
+{
+  "schema_version": 1,
+  "model": "Havit Gamenote KB900L",
+  "usb": {
+    "vid": "0x3151",
+    "pid": "0x502D"
+  },
+  "matrix_size": 126,
+  "travel_centi_mm": 350,
+  "layout_units_wide": 16,
+  "rows": 5,
+  "fn_index": 71,
+  "source": "Verified on physical Havit Gamenote KB900L hardware (VID 0x3151, PID 0x502D, FW V303, MI_02): 67 active matrix keys including Ins(85), Del(86), PgUp(87), PgDn(88), Alt R(65), and Fn(71). Slot 59 is an unused ghost slot on KB900L.",
+  "keys": [
+    {
+      "idx": 1,
+      "label": "Esc",
+      "code": "Escape",
+      "hid": 41,
+      "row": 0,
+      "x": 0,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 7,
+      "label": "1",
+      "code": "Digit1",
+      "hid": 30,
+      "row": 0,
+      "x": 1,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 13,
+      "label": "2",
+      "code": "Digit2",
+      "hid": 31,
+      "row": 0,
+      "x": 2,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 19,
+      "label": "3",
+      "code": "Digit3",
+      "hid": 32,
+      "row": 0,
+      "x": 3,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 25,
+      "label": "4",
+      "code": "Digit4",
+      "hid": 33,
+      "row": 0,
+      "x": 4,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 31,
+      "label": "5",
+      "code": "Digit5",
+      "hid": 34,
+      "row": 0,
+      "x": 5,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 37,
+      "label": "6",
+      "code": "Digit6",
+      "hid": 35,
+      "row": 0,
+      "x": 6,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 43,
+      "label": "7",
+      "code": "Digit7",
+      "hid": 36,
+      "row": 0,
+      "x": 7,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 49,
+      "label": "8",
+      "code": "Digit8",
+      "hid": 37,
+      "row": 0,
+      "x": 8,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 55,
+      "label": "9",
+      "code": "Digit9",
+      "hid": 38,
+      "row": 0,
+      "x": 9,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 61,
+      "label": "0",
+      "code": "Digit0",
+      "hid": 39,
+      "row": 0,
+      "x": 10,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 67,
+      "label": "-",
+      "code": "Minus",
+      "hid": 45,
+      "row": 0,
+      "x": 11,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 73,
+      "label": "=",
+      "code": "Equal",
+      "hid": 46,
+      "row": 0,
+      "x": 12,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 79,
+      "label": "Backspace",
+      "code": "Backspace",
+      "hid": 42,
+      "row": 0,
+      "x": 13,
+      "w": 2,
+      "calibrate": false
+    },
+    {
+      "idx": 85,
+      "label": "Ins",
+      "code": "Insert",
+      "hid": 73,
+      "row": 0,
+      "x": 15,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 2,
+      "label": "Tab",
+      "code": "Tab",
+      "hid": 43,
+      "row": 1,
+      "x": 0,
+      "w": 1.5,
+      "calibrate": false
+    },
+    {
+      "idx": 8,
+      "label": "Q",
+      "code": "KeyQ",
+      "hid": 20,
+      "row": 1,
+      "x": 1.5,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 14,
+      "label": "W",
+      "code": "KeyW",
+      "hid": 26,
+      "row": 1,
+      "x": 2.5,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 20,
+      "label": "E",
+      "code": "KeyE",
+      "hid": 8,
+      "row": 1,
+      "x": 3.5,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 26,
+      "label": "R",
+      "code": "KeyR",
+      "hid": 21,
+      "row": 1,
+      "x": 4.5,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 32,
+      "label": "T",
+      "code": "KeyT",
+      "hid": 23,
+      "row": 1,
+      "x": 5.5,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 38,
+      "label": "Y",
+      "code": "KeyY",
+      "hid": 28,
+      "row": 1,
+      "x": 6.5,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 44,
+      "label": "U",
+      "code": "KeyU",
+      "hid": 24,
+      "row": 1,
+      "x": 7.5,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 50,
+      "label": "I",
+      "code": "KeyI",
+      "hid": 12,
+      "row": 1,
+      "x": 8.5,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 56,
+      "label": "O",
+      "code": "KeyO",
+      "hid": 18,
+      "row": 1,
+      "x": 9.5,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 62,
+      "label": "P",
+      "code": "KeyP",
+      "hid": 19,
+      "row": 1,
+      "x": 10.5,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 68,
+      "label": "[",
+      "code": "BracketLeft",
+      "hid": 47,
+      "row": 1,
+      "x": 11.5,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 74,
+      "label": "]",
+      "code": "BracketRight",
+      "hid": 48,
+      "row": 1,
+      "x": 12.5,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 80,
+      "label": "\\",
+      "code": "Backslash",
+      "hid": 49,
+      "row": 1,
+      "x": 13.5,
+      "w": 1.5,
+      "calibrate": false
+    },
+    {
+      "idx": 86,
+      "label": "Del",
+      "code": "Delete",
+      "hid": 76,
+      "row": 1,
+      "x": 15,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 3,
+      "label": "Caps",
+      "code": "CapsLock",
+      "hid": 57,
+      "row": 2,
+      "x": 0,
+      "w": 1.75,
+      "calibrate": false
+    },
+    {
+      "idx": 9,
+      "label": "A",
+      "code": "KeyA",
+      "hid": 4,
+      "row": 2,
+      "x": 1.75,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 15,
+      "label": "S",
+      "code": "KeyS",
+      "hid": 22,
+      "row": 2,
+      "x": 2.75,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 21,
+      "label": "D",
+      "code": "KeyD",
+      "hid": 7,
+      "row": 2,
+      "x": 3.75,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 27,
+      "label": "F",
+      "code": "KeyF",
+      "hid": 9,
+      "row": 2,
+      "x": 4.75,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 33,
+      "label": "G",
+      "code": "KeyG",
+      "hid": 10,
+      "row": 2,
+      "x": 5.75,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 39,
+      "label": "H",
+      "code": "KeyH",
+      "hid": 11,
+      "row": 2,
+      "x": 6.75,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 45,
+      "label": "J",
+      "code": "KeyJ",
+      "hid": 13,
+      "row": 2,
+      "x": 7.75,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 51,
+      "label": "K",
+      "code": "KeyK",
+      "hid": 14,
+      "row": 2,
+      "x": 8.75,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 57,
+      "label": "L",
+      "code": "KeyL",
+      "hid": 15,
+      "row": 2,
+      "x": 9.75,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 63,
+      "label": ";",
+      "code": "Semicolon",
+      "hid": 51,
+      "row": 2,
+      "x": 10.75,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 69,
+      "label": "'",
+      "code": "Quote",
+      "hid": 52,
+      "row": 2,
+      "x": 11.75,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 81,
+      "label": "Enter",
+      "code": "Enter",
+      "hid": 40,
+      "row": 2,
+      "x": 12.75,
+      "w": 2.25,
+      "calibrate": false
+    },
+    {
+      "idx": 87,
+      "label": "PgUp",
+      "code": "PageUp",
+      "hid": 75,
+      "row": 2,
+      "x": 15,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 4,
+      "label": "Shift L",
+      "code": "ShiftLeft",
+      "hid": 225,
+      "row": 3,
+      "x": 0,
+      "w": 2.25,
+      "calibrate": false
+    },
+    {
+      "idx": 16,
+      "label": "Z",
+      "code": "KeyZ",
+      "hid": 29,
+      "row": 3,
+      "x": 2.25,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 22,
+      "label": "X",
+      "code": "KeyX",
+      "hid": 27,
+      "row": 3,
+      "x": 3.25,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 28,
+      "label": "C",
+      "code": "KeyC",
+      "hid": 6,
+      "row": 3,
+      "x": 4.25,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 34,
+      "label": "V",
+      "code": "KeyV",
+      "hid": 25,
+      "row": 3,
+      "x": 5.25,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 40,
+      "label": "B",
+      "code": "KeyB",
+      "hid": 5,
+      "row": 3,
+      "x": 6.25,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 46,
+      "label": "N",
+      "code": "KeyN",
+      "hid": 17,
+      "row": 3,
+      "x": 7.25,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 52,
+      "label": "M",
+      "code": "KeyM",
+      "hid": 16,
+      "row": 3,
+      "x": 8.25,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 58,
+      "label": ",",
+      "code": "Comma",
+      "hid": 54,
+      "row": 3,
+      "x": 9.25,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 64,
+      "label": ".",
+      "code": "Period",
+      "hid": 55,
+      "row": 3,
+      "x": 10.25,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 70,
+      "label": "/",
+      "code": "Slash",
+      "hid": 56,
+      "row": 3,
+      "x": 11.25,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 76,
+      "label": "Shift R",
+      "code": "ShiftRight",
+      "hid": 229,
+      "row": 3,
+      "x": 12.25,
+      "w": 1.75,
+      "calibrate": false
+    },
+    {
+      "idx": 82,
+      "label": "Up",
+      "code": "ArrowUp",
+      "hid": 82,
+      "row": 3,
+      "x": 14,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 88,
+      "label": "PgDn",
+      "code": "PageDown",
+      "hid": 78,
+      "row": 3,
+      "x": 15,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 5,
+      "label": "Ctrl L",
+      "code": "ControlLeft",
+      "hid": 224,
+      "row": 4,
+      "x": 0,
+      "w": 1.25,
+      "calibrate": false
+    },
+    {
+      "idx": 17,
+      "label": "Win L",
+      "code": "MetaLeft",
+      "hid": 227,
+      "row": 4,
+      "x": 1.25,
+      "w": 1.25,
+      "calibrate": false
+    },
+    {
+      "idx": 23,
+      "label": "Alt L",
+      "code": "AltLeft",
+      "hid": 226,
+      "row": 4,
+      "x": 2.5,
+      "w": 1.25,
+      "calibrate": false
+    },
+    {
+      "idx": 41,
+      "label": "Space",
+      "code": "Space",
+      "hid": 44,
+      "row": 4,
+      "x": 3.75,
+      "w": 6.25,
+      "calibrate": false
+    },
+    {
+      "idx": 65,
+      "label": "Alt R",
+      "code": "AltRight",
+      "hid": 230,
+      "row": 4,
+      "x": 10,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 71,
+      "label": "Fn",
+      "code": "",
+      "hid": 0,
+      "row": 4,
+      "x": 11,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 77,
+      "label": "Left",
+      "code": "ArrowLeft",
+      "hid": 80,
+      "row": 4,
+      "x": 13,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 83,
+      "label": "Down",
+      "code": "ArrowDown",
+      "hid": 81,
+      "row": 4,
+      "x": 14,
+      "w": 1,
+      "calibrate": false
+    },
+    {
+      "idx": 89,
+      "label": "Right",
+      "code": "ArrowRight",
+      "hid": 79,
+      "row": 4,
+      "x": 15,
+      "w": 1,
+      "calibrate": false
+    }
+  ]
+}
