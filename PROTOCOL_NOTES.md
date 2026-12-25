@@ -1,4 +1,4 @@
-# KB900L protocol notes
+# TKey — Havit Gamenote KB900L (KB9000L) HID Protocol Notes
 
 This document records **only** what was verified by reading the four reference
 projects in `.refs/`, plus what was checked against the official KB900L product

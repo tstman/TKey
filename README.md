@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/hero-banner.jpg" alt="TKey — Havit Gamenote KB900L & KB9000L Hall Effect Driver & Pure-Hardware Control Suite" width="100%" />
+<img src="docs/tkey-hero-banner.jpg" alt="TKey — Havit Gamenote KB900L & KB9000L Hall Effect Driver & Pure-Hardware Control Suite" width="100%" />
 
 # TKey — Havit KB900L / KB9000L Driver & Control Suite
 
